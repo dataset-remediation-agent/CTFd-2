@@ -17,9 +17,9 @@ function renderSubmissionResponse(response, cb) {
     window.location =
       CTFd.config.urlRoot +
       "/login?next=" +
-      CTFd.config.urlRoot +
-      window.location.pathname +
-      window.location.hash;
+      encodeURIComponent(
+        CTFd.config.urlRoot + window.location.pathname + window.location.hash
+      );
     return;
   } else if (result.status === "incorrect") {
     // Incorrect key
